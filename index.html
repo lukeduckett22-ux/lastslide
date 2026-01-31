@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Zanaco 2025 Strategic Roadmap</title>
+    <style>
+        :root { --zanaco-red: #E21E26; --gold: #D4AF37; --success: #27ae60; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0f0f0f; color: white; overflow: hidden; }
+        .roadmap-container { max-width: 1000px; margin: 50px auto; padding: 40px; border: 1px solid #333; border-radius: 20px; background: rgba(255,255,255,0.02); }
+        
+        /* The Pulse Animation */
+        .pulse { width: 15px; height: 15px; background: var(--success); border-radius: 50%; display: inline-block; margin-right: 10px; box-shadow: 0 0 0 rgba(39, 174, 96, 0.4); animation: pulse-animation 2s infinite; }
+        @keyframes pulse-animation { 0% { box-shadow: 0 0 0 0px rgba(39, 174, 96, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(39, 174, 96, 0); } 100% { box-shadow: 0 0 0 0px rgba(39, 174, 96, 0); } }
+
+        .metric-row { margin-bottom: 30px; opacity: 0; transform: translateX(-20px); transition: all 0.8s ease-out; }
+        .metric-row.visible { opacity: 1; transform: translateX(0); }
+        
+        .progress-bg { background: #333; height: 12px; border-radius: 6px; width: 100%; margin-top: 10px; }
+        .progress-fill { background: var(--zanaco-red); height: 100%; width: 0%; border-radius: 6px; transition: width 2s cubic-bezier(0.1, 0.5, 0.5, 1); }
+        
+        .label-group { display: flex; justify-content: space-between; font-weight: bold; }
+        h1 { border-left: 5px solid var(--zanaco-red); padding-left: 15px; font-size: 28px; }
+    </style>
+</head>
+<body>
+
+<div class="roadmap-container">
+    <h1><span class="pulse"></span>Vision 2026: Strategic Readiness</h1>
+    <p style="color: #888;">AI-Powered Forecasting & Sustainability Targets</p>
+
+    <div class="metric-row" id="row1">
+        <div class="label-group"><span>Digital Transaction Migration</span><span id="pct1">0%</span></div>
+        <div class="progress-bg"><div class="progress-fill" id="fill1"></div></div>
+    </div>
+
+    <div class="metric-row" id="row2">
+        <div class="label-group"><span>Green Climate Fund Deployment</span><span id="pct2">0%</span></div>
+        <div class="progress-bg"><div class="progress-fill" id="fill2" style="background: var(--success);"></div></div>
+    </div>
+
+    <div class="metric-row" id="row3">
+        <div class="label-group"><span>Talent Development & Human Capital</span><span id="pct3">0%</span></div>
+        <div class="progress-bg"><div class="progress-fill" id="fill3" style="background: var(--gold);"></div></div>
+    </div>
+</div>
+
+<script>
+    // Staggered Loading Sequence
+    window.onload = () => {
+        const metrics = [
+            { id: 'fill1', pct: 'pct1', target: 94, row: 'row1' },
+            { id: 'fill2', pct: 'pct2', target: 78, row: 'row2' },
+            { id: 'fill3', pct: 'pct3', target: 88, row: 'row3' }
+        ];
+
+        metrics.forEach((m, index) => {
+            setTimeout(() => {
+                document.getElementById(m.row).classList.add('visible');
+                document.getElementById(m.id).style.width = m.target + '%';
+                
+                // Animate the number counting up
+                let current = 0;
+                let interval = setInterval(() => {
+                    if(current >= m.target) clearInterval(interval);
+                    else {
+                        current++;
+                        document.getElementById(m.pct).innerText = current + '%';
+                    }
+                }, 20);
+            }, index * 1000); // 1 second gap between each
+        });
+    };
+</script>
+</body>
+</html>
